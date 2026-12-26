@@ -18,8 +18,8 @@ Tc  = input('Choose center time in seconds for analysis (example: 25): ');
 
 psd     = 512;
 frames  = 3*N;                          % snapshots in the covariance estimate
-shift   = psd/2;
-loading = 0.01;                         % diagonal loading, fraction of power
+shift   = 32;                           % short steps, so a passing vehicle does not smear
+loading = 0.001;                         % diagonal loading, fraction of power
 first   = round(Tc*Fs - (frames - 1)*shift/2 - psd/2);
 wind    = 0.5 - 0.5*cos(2*pi*(0:psd-1)'/psd);
 if first < 1 || first + (frames - 1)*shift + psd - 1 > size(data,1)

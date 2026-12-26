@@ -5,7 +5,7 @@ function [] = Array_CBF(data,Fs)
 % Computes and displays conventional beamforming (CBF) bearing-frequency
 % grams for a circular array with the center sensor in channel 1.
 %
-% Power is averaged over 16 half-overlapped windows. (Averaging the complex
+% Power is averaged over 16 overlapped windows. (Averaging the complex
 % FFTs would cancel most frequencies.)
 %
 % Needed Files:
@@ -21,7 +21,7 @@ psd = input('Choose data window length (example: 512): ');
 Tc = input('Choose center time in seconds for analysis (example: 25): ');
 
 num_shift  = 16;
-shift      = psd/2;
+shift      = 32;                         % short steps, so a passing vehicle does not smear
 first      = round(Tc*Fs) - (num_shift - 1)*shift/2 - psd/2;
 wind       = 0.5 - 0.5*cos(2*pi*(0:psd-1)'/psd);
 if first < 1 || first + (num_shift - 1)*shift + psd - 1 > size(data,1)
