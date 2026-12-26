@@ -1,0 +1,5 @@
+.DS_Store
+# Recordings stay out of this repository
+*.mat
+*.wav
+*.dat

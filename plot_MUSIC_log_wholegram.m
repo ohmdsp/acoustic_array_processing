@@ -1,0 +1,96 @@
+function plot_MUSIC_gram(Pn,Ts,angle_step,Tm,ovlpb,dB_range,titletext)
+
+% Pn --      a two-dimensional array of Bearing from "Array_MUSIC.m" script, arranged by columns
+%            of time bins vs rows of bearing values; 
+% Ts       --   the sampling rate in seconds (s),
+% angle_step    --  the angle step size used to compute the beamformer
+% Tm --  the stationary block size used
+% dB_range --       plot range in dB
+% titletext --      title of gram plot entered between quotes, such as 'Results for XXXX Data'
+
+%==========================================================================
+%==========================================================================
+dB_top = 0;
+dB_bottom = dB_range;
+[n_rows,n_cols]=size(Pn);
+log_gram = 20*log10(abs(Pn)); 
+log_gram = log_gram - max(max(log_gram));
+vec = find(log_gram < (-dB_range));
+log_gram(vec) = -dB_range*ones(size(vec));
+vec = find(log_gram > (-dB_top));
+log_gram(vec) = -dB_top*ones(size(vec));
+
+fig1 = figure('PaperOrientation','portrait',...
+              'PaperPosition',[1.1,1,6.5,9],...
+              'Position',[10,10,820,620],...
+              'Units','pixel');   
+
+bmax=360;                      % max bearing in degrees
+axwidth = .78;
+b_axis = (0:n_cols-1)*angle_step*180/pi;
+t_axis = ((0:n_rows-1)*(Tm-ovlpb) + Tm/2)*Ts;
+tmax = t_axis(end);                      % max time in seconds (or time_unit used)
+  
+ax_title = axes('Position',[.2,.97,axwidth,1],...
+                'Units','normalized',...
+                'Visible','off');
+            
+title_text = text('Position',[.5,0],...
+                  'Units','normalized',...
+                  'FontSize',[14],...
+                  'HorizontalAlignment','center',...
+                  'VerticalAlignment','bottom',...
+                  'String','BEARING - VS - TIME');
+              
+% Time-vs-bearing gram plot
+axbottom = .15;
+axheight = .79;
+%XX = [0;10;20;30;40;50;60;70];
+%YY = [0;.4;.8;1.2;1.6;2.0;2.4;2.8];
+ 
+%ax1 = axes('Position',[.2,axbottom,axwidth,axheight],...
+ax1 = axes('Position',[.2,axbottom,axwidth,axheight],...
+           'Units','normalized',...
+           'FontSize',[12],...
+           'Box','on',...
+           'TickDir','out',...
+           'NextPlot','add',...
+           'XGrid','off',...
+           'XLim',[0,bmax],...
+           'YLim',[0,tmax]);
+
+%           'XTick',XX,...
+%           'YTick',YY);
+% selection = input('Enter 0 for gray scale, 1 for color scale: ');
+
+selection=1;
+if selection == 0
+    colormap(gray(256));
+else
+    map = hsv(329);
+    colormap(map(256:-1:1,:));
+end
+title(titletext)
+set(ax1,'FontSize',[9])
+xlabel('Bearing (degrees)')
+ylabel('Center Time of Analysis Window (sec)')
+imagesc(b_axis,t_axis,log_gram)
+colormap jet
+
+
+% Color bar legend on left bottom
+ax5 = axes('Position',[.15,.03,.02,.10],...
+           'Units','normalized',...
+           'Box','on',...
+           'NextPlot','add',...
+           'FontSize',[9],...
+           'TickDir','out',...
+           'XTickLabelMode','manual',...
+           'XTickLabel',[],...
+           'XLim',[1,2],...
+           'YLim',[-dB_range,0]);
+vec = (-dB_range:0)';
+barr = [vec vec];
+imagesc((1:2),(-dB_range:0),barr)
+ylabel('dB colormap')
+%
