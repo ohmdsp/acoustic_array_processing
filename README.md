@@ -16,6 +16,8 @@ Full explanation: [Acoustic Array Signal Processing](https://ohmdsp.github.io/ac
 
 **The functions** in `beamforming` have no prompts, so you can use them in your own scripts. Start with `array_demo.m`. `array_test.m` checks every method against known directions.
 
+`gps_bearing.m` compares results with a GPS track, and `locate.m` finds a position from two or more arrays.
+
 No extra MATLAB toolboxes are needed. The functions in `beamforming` also run in Octave.
 
 ## What is in the toolbox
