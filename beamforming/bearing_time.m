@@ -6,6 +6,7 @@ function [B, t, pk] = bearing_time(x, fs, pos, bearing, c, method, opt)
 %   opt.block  seconds per output line (2)      opt.step   seconds between lines (1)
 %   opt.nfreq  use only this many of the strongest frequencies (all)
 %   opt.load, opt.nsrc  see BEAM_MAP
+%   method is one of those in BEAM_MAP, or 'stmv' (see STMV)
 if nargin < 7, opt = struct; end
 d = struct('band', [40 200], 'nfft', 512, 'block', 2, 'step', 1, 'nfreq', inf);
 for n = fieldnames(d)', if ~isfield(opt, n{1}), opt.(n{1}) = d.(n{1}); end, end
@@ -19,6 +20,10 @@ for k = 1:nt
     if opt.nfreq < numel(use)
         [~, ord] = sort(pw, 'descend');  use = use(ord(1:opt.nfreq));
         pw = pw(ord(1:opt.nfreq));
+    end
+    if strcmpi(method, 'stmv')
+        B(:,k) = stmv(S(use,:,:), f(use), pos, bearing, c, opt);
+        [~, i] = max(B(:,k));  pk(k) = bearing(i);  continue
     end
     P = beam_map(S(use,:,:), f(use), pos, bearing, c, method, opt);
     if strcmpi(method, 'music')

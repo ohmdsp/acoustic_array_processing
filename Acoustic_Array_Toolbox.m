@@ -19,7 +19,10 @@
 %   Array_BTR.m
 %   Array_CBF.m
 %   Array_MVDR.m
-%   Array_Music_coh.m  
+%   Array_MUSIC_noncoh.m
+%   Array_MUSIC_Incoherent.m
+%   Array_STMV.m
+%   Array_SRP_PHAT.m  
 %
 %==========================================================================
 
@@ -91,16 +94,26 @@ if choice ==1
 else
 end
 
-choice = input('Do you want to compute and display the wideband MUSIC beamformer(1=YES,0=NO): ');
+choice = input('Do you want to compute and display the non-coherent MUSIC beamformer, same frequencies throughout (1=YES,0=NO): ');
 if choice ==1
-    Array_MUSIC_coh(data,Fs);
+    Array_MUSIC_noncoh(data,Fs);
 else
 end
 
-choice = input('Do you want to compute and display the incoherent MUSIC beamformer(1=YES,0=NO): ');
+choice = input('Do you want to compute and display the non-coherent MUSIC beamformer, strongest peaks in each block (1=YES,0=NO): ');
 if choice ==1
     Array_MUSIC_Incoherent(data,Fs);
 else
+end
+
+choice = input('Do you want to compute and display the steered minimum variance (STMV) beamformer (1=YES,0=NO): ');
+if choice ==1
+    Array_STMV(data,Fs);
+end
+
+choice = input('Do you want to compute and display the SRP-PHAT beamformer (1=YES,0=NO): ');
+if choice ==1
+    Array_SRP_PHAT(data,Fs);
 end
 % 
 % choice = input(['Do you want to compute and display the wideband MUSIC beamformer(1=YES,0=NO): ']);

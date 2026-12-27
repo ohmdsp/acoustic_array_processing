@@ -8,7 +8,7 @@ for a = {ring_array(6, 1.2), ring_array(7, 1.85)}
         b = truth*pi/180;  tau = (pos*[sin(b); cos(b)]/c).';  x = zeros(numel(t), size(pos,1));
         for k = 1:3, x = x + cos(2*pi*f(k)*bsxfun(@plus, t, tau) + k); end
         y = x + 0.5*randn(size(x));
-        for m = {'cbf', 'phat', 'mvdr', 'music'}
+        for m = {'cbf', 'phat', 'mvdr', 'music', 'stmv'}
             [~, ~, pk] = bearing_time(y, fs, pos, brg, c, m{1}, setfield(opt, 'nfreq', 6)); %#ok<SFLD>
             err = abs(mod(pk - truth + 180, 360) - 180);
             assert(err <= 2, sprintf('%s missed %d by %d degrees', m{1}, truth, err));

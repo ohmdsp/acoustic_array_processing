@@ -2,7 +2,7 @@ function P = beam_map(S, f, pos, bearing, c, method, opt)
 %BEAM_MAP  Power against bearing and frequency.
 %   P = beam_map(S, f, pos, bearing, c, method, opt) uses the output of SNAPSHOTS.
 %   method:  'cbf'    conventional (delay and sum)
-%            'phat'   conventional, using only the phase between microphones
+%            'phat'   SRP-PHAT: conventional, using only the phase between microphones
 %            'mvdr'   minimum variance distortionless response (Capon)
 %            'music'  MUSIC pseudospectrum. It is not a power.
 %   opt.load  diagonal loading as a fraction of the average power (0.01)

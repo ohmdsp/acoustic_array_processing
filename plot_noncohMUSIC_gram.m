@@ -1,11 +1,11 @@
-function plot_cohMUSIC_gram(Pn,Ts,nblock,lenblock,ncov)
+function plot_noncohMUSIC_gram(Pn,Ts,nblock,lenblock,ncov)
 
-% Filename:         plot_MUSIC_gram.m
+% Filename:         plot_noncohMUSIC_gram.m
 % Author:           D.R.Ohm   
 % Software:         Matlab R2020b
 % Rev.Date:         Sept.26,2005; Mar.1,2021
 %
-% Pn        a two-dimensional array of Bearing from "Array_MUSIC_coh.m" 
+% Pn        a two-dimensional array of Bearing from "Array_MUSIC_noncoh.m" 
 %           arranged by columns of time bins vs rows of bearing values 
 % Ts        the sampling period in seconds (s),
 % angle_step    the angle step size used to compute the beamformer
