@@ -10,7 +10,11 @@
 %==========================================================================
 %==========================================================================
 
-[filename,pathname] = uigetfile('*.mat','Select data to load');
+start = fullfile(fileparts(mfilename('fullpath')),'..','Array_Data');   % recordings, if there
+if ~exist(start,'dir')
+    start = pwd;
+end
+[filename,pathname] = uigetfile(fullfile(start,'*.mat'),'Select data to load');
 pathplusfile = [pathname filename];
 load(pathplusfile)
 whos
